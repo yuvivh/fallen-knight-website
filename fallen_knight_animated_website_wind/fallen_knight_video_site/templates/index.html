@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080706">
+  <title>Fallen Knight — Blossom Field</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="scene">
+  <video class="backdrop" autoplay muted loop playsinline preload="auto" poster="{{ url_for('static', filename='poster.jpg') }}">
+    <source src="{{ url_for('static', filename='fallen-knight.mp4') }}" type="video/mp4">
+  </video>
+  <div class="cinema-grade"></div>
+  <div class="grain"></div>
+  <div class="soft-vignette"></div>
+  <div class="title">
+    <span class="overline">A MOMENT OUTSIDE OF TIME</span>
+    <span class="main-title">where the fallen flowers bloom</span>
+  </div>
+  <audio id="wind" loop preload="auto">
+    <source src="{{ url_for('static', filename='soft-wind.wav') }}" type="audio/wav">
+  </audio>
+  <div class="controls">
+    <button id="wind-toggle" type="button" aria-label="Toggle wind ambience">WIND OFF</button>
+    <span class="separator">·</span>
+    <button id="pause" type="button">PAUSE</button>
+    <span class="separator">·</span>
+    <form method="post" action="{{ url_for('logout') }}"><button type="submit">LEAVE</button></form>
+  </div>
+  <script src="{{ url_for('static', filename='scene.js') }}"></script>
+</body>
+</html>
